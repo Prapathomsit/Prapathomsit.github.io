@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Prapathomsit Attapakkanon: QA automation tester">
   <meta property="og:description"
-    content="Playwright and TypeScript tests on GitHub Actions, 12 of 12 cross-browser runs passing, plus games and web apps tested before the judges saw them.">
+    content="Playwright and TypeScript tests on GitHub Actions in 3 browsers, with a known checkout bug flagged in each, plus games and web apps tested before the judges saw them.">
   <meta property="og:image" content="https://prapathomsit.github.io/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -225,7 +225,7 @@
                   อัตถ์ภาคนนท์</span></span></p>
             <h1 id="hero-h">QA automation tester, Year 1 at Chulalongkorn</h1>
             <p class="hero__lead">I write Playwright tests in TypeScript and run them on GitHub Actions. My SauceDemo
-              suite passes 12 of 12 runs in Chromium, Firefox and WebKit.</p>
+              suite runs 4 tests in Chromium, Firefox and WebKit and flags a known checkout bug in all three.</p>
             <div class="btn-row"><a class="btn btn--primary" href="mailto:prapathomsit.work@gmail.com">Email me</a><a
                 class="btn btn--secondary" href="#pipeline">See the test pipeline</a></div>
           </div>
@@ -254,10 +254,10 @@
             </li>
             <li class="mo-pc__step">
               <h3>TC-03 catches the checkout bug</h3>
-              <p>On problem_user, typing a last name overwrites First Name. The test asserts that behaviour, so the run
-                fails if it changes.</p>
+              <p>On problem_user, typing a last name replaces the first name. TC-03 checks for the correct result, so it
+                fails on purpose and the report marks it as a known bug.</p>
               <figure class="mo-pc__visual"><img decoding="async" src="assets/screens/checkout-bug-4x3.webp"
-                  alt="The SauceDemo checkout form where the Last Name field stays empty" width="1200" height="900">
+                  alt="The SauceDemo checkout form: the last name lands in the First Name field and Last Name stays empty" width="1200" height="900">
               </figure>
             </li>
             <li class="mo-pc__step">
@@ -265,7 +265,7 @@
               <p>A custom reporter posts each result to an Apps Script webhook. Every row links back to its GitHub
                 Actions run.</p>
               <figure class="mo-pc__visual"><img decoding="async" src="assets/screens/sheets-report-4x3.webp"
-                  alt="The Google Sheets report: twelve rows, one per test and browser, every status passed"
+                  alt="The Google Sheets report: one row per test and browser, TC-03 marked known bug in all three browsers"
                   width="1267" height="950"></figure>
             </li>
           </ol>
@@ -279,17 +279,17 @@
         <div class="span-5">
           <div class="section-head">
             <h2 id="tests-h">Four tests in the SauceDemo suite</h2>
-            <p>Locators live in one Page Object, pages/LoginPage.ts, so a UI change means editing one file. Times are
-              WebKit on CI.</p>
+            <p>Each page has its own Page Object (login, inventory, cart, checkout), so a UI change means editing one
+              file. Times are WebKit on CI.</p>
           </div>
           <ul class="rows">
-            <li><span class="rows__name">TC-01 Valid login and add to cart</span><span class="rows__value">2.42 s</span>
+            <li><span class="rows__name">TC-01 Log in and add an item to the cart</span><span class="rows__value">2.10 s</span>
             </li>
-            <li><span class="rows__name">TC-02 Locked-out user sees an error</span><span class="rows__value">0.48
+            <li><span class="rows__name">TC-02 A locked-out user sees an error</span><span class="rows__value">0.79
                 s</span></li>
-            <li><span class="rows__name">TC-03 Last Name field drops input</span><span class="rows__value">0.66 s</span>
+            <li><span class="rows__name">TC-03 The form keeps both names (known bug)</span><span class="rows__value">5.66 s</span>
             </li>
-            <li><span class="rows__name">TC-04 Slow user waits for the list</span><span class="rows__value">5.49
+            <li><span class="rows__name">TC-04 The list loads within 10 s for a slow user</span><span class="rows__value">5.48
                 s</span></li>
           </ul>
           <div class="tools">
